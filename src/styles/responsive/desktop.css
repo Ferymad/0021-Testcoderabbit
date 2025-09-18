@@ -1,0 +1,566 @@
+/* Desktop Responsive Styles - 1024px+ screens */
+
+@media (min-width: 1024px) {
+  /* Base desktop styles */
+  html {
+    font-size: 16px;
+  }
+
+  /* Container adjustments */
+  .container {
+    max-width: 1200px;
+    padding: 0 24px;
+  }
+
+  .container-fluid {
+    padding: 0 24px;
+  }
+
+  .container-narrow {
+    max-width: 800px;
+    padding: 0 24px;
+  }
+
+  /* App layout */
+  .app-header {
+    padding: 16px 24px;
+  }
+
+  .app-main {
+    padding: 24px;
+    max-width: 1200px;
+  }
+
+  .app-footer {
+    padding: 16px 24px;
+  }
+
+  /* Workspace layout - full desktop layout */
+  .workspace {
+    display: grid;
+    grid-template-columns: 250px 1fr 200px;
+    grid-template-areas:
+      "uncategorized main-area actions";
+    gap: 24px;
+    min-height: 600px;
+  }
+
+  .workspace.expanded {
+    grid-template-columns: 300px 1fr 250px;
+  }
+
+  .workspace.compact {
+    grid-template-columns: 200px 1fr 150px;
+  }
+
+  .workspace.two-column {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "strengths weaknesses";
+  }
+
+  .workspace.single-column {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main-area";
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .uncategorized-area {
+    grid-area: uncategorized;
+  }
+
+  .main-area {
+    grid-area: main-area;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .strengths-area {
+    grid-area: strengths;
+  }
+
+  .weaknesses-area {
+    grid-area: weaknesses;
+  }
+
+  .actions-area {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Toolbar - desktop optimized */
+  .toolbar {
+    padding: 16px 20px;
+    gap: 16px;
+    background: var(--color-surface);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .toolbar-left,
+  .toolbar-center,
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .toolbar-center {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Parameter buttons - desktop optimized */
+  .parameter-button {
+    min-width: 120px;
+    min-height: 44px;
+    font-size: 14px;
+    padding: 8px 16px;
+    margin: 4px;
+    cursor: grab;
+  }
+
+  .parameter-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .parameter-button.has-image {
+    min-width: 100px;
+    min-height: 100px;
+    padding: 8px;
+  }
+
+  .parameter-button .parameter-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .parameter-button .parameter-text {
+    font-size: 12px;
+  }
+
+  /* Category zones - desktop optimized */
+  .category-zone {
+    min-height: 200px;
+    padding: 24px;
+    margin: 16px 0;
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .category-zone:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .category-header {
+    margin-bottom: 16px;
+  }
+
+  .category-title {
+    font-size: 20px;
+  }
+
+  .category-count {
+    font-size: 14px;
+    padding: 4px 12px;
+  }
+
+  .category-parameters {
+    gap: 8px;
+    min-height: 60px;
+  }
+
+  .category-parameters.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  /* Modal adjustments */
+  .modal-overlay {
+    padding: 20px;
+  }
+
+  .modal {
+    max-width: 600px;
+    max-height: 80vh;
+    border-radius: 16px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 24px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+
+  .modal-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .modal-footer .btn {
+    width: auto;
+    min-width: 120px;
+  }
+
+  /* Form adjustments */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .file-upload-area {
+    padding: 24px;
+  }
+
+  .file-upload-icon {
+    font-size: 32px;
+  }
+
+  .image-preview-item {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Button adjustments */
+  .btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-small {
+    padding: 8px 16px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+
+  /* Desktop-specific interactions */
+  .parameter-button,
+  .btn,
+  .category-action-btn,
+  .modal-close {
+    transition: all 0.2s ease;
+  }
+
+  /* Drag and drop - desktop optimized */
+  .category-zone.drag-over {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+  }
+
+  .parameter-button.dragging {
+    cursor: grabbing;
+    transform: rotate(5deg) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+  }
+
+  /* Navigation - desktop friendly */
+  .category-actions {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .category-zone:hover .category-actions {
+    opacity: 1;
+  }
+
+  .category-action-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .category-action-btn:hover {
+    transform: scale(1.1);
+  }
+
+  /* Typography - desktop optimized */
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
+  h4 { font-size: 18px; }
+  h5 { font-size: 16px; }
+  h6 { font-size: 14px; }
+
+  /* Spacing - desktop optimized */
+  .p-6 { padding: 24px; }
+  .p-4 { padding: 16px; }
+  .m-6 { margin: 24px; }
+  .m-4 { margin: 16px; }
+  .gap-6 { gap: 24px; }
+  .gap-4 { gap: 16px; }
+
+  /* Desktop-specific layouts */
+  .desktop-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .desktop-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .desktop-sidebar-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+  }
+
+  .desktop-sidebar {
+    background: var(--color-surface);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .desktop-main-content {
+    min-height: 600px;
+  }
+
+  /* Enhanced hover states */
+  .parameter-button:hover .delete-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .category-zone:hover {
+    border-color: var(--color-primary);
+  }
+
+  /* Keyboard navigation support */
+  .parameter-button:focus,
+  .category-zone:focus,
+  .btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+
+  /* Context menu support */
+  .context-menu {
+    position: absolute;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    min-width: 160px;
+    z-index: 1000;
+  }
+
+  .context-menu-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .context-menu-item:hover {
+    background: var(--color-surface-secondary);
+  }
+
+  /* Tooltip support */
+  .tooltip {
+    position: absolute;
+    background: var(--color-text);
+    color: var(--color-surface);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .tooltip.show {
+    opacity: 1;
+  }
+
+  /* Scrollable areas with styled scrollbars */
+  .desktop-scroll {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .desktop-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .desktop-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  .desktop-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 4px;
+    border: 1px solid var(--color-surface);
+  }
+
+  .desktop-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-secondary);
+  }
+
+  .desktop-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Hide elements on desktop */
+  .desktop-hidden {
+    display: none !important;
+  }
+
+  /* Show desktop-only elements */
+  .desktop-only {
+    display: block !important;
+  }
+}
+
+/* Large desktop screens - 1440px+ */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1400px;
+  }
+
+  .app-main {
+    max-width: 1400px;
+  }
+
+  .workspace {
+    grid-template-columns: 300px 1fr 250px;
+    gap: 32px;
+  }
+
+  .workspace.expanded {
+    grid-template-columns: 350px 1fr 300px;
+  }
+
+  .category-zone {
+    min-height: 240px;
+    padding: 32px;
+  }
+
+  .category-parameters.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+
+  .parameter-button {
+    min-width: 140px;
+    min-height: 48px;
+    font-size: 15px;
+    padding: 10px 18px;
+  }
+}
+
+/* Ultra-wide desktop screens - 1920px+ */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1600px;
+  }
+
+  .app-main {
+    max-width: 1600px;
+  }
+
+  .workspace {
+    grid-template-columns: 350px 1fr 300px;
+    gap: 40px;
+  }
+
+  .workspace.three-column {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+      "uncategorized strengths weaknesses";
+  }
+
+  .workspace.four-column {
+    grid-template-columns: 250px 1fr 1fr 250px;
+    grid-template-areas:
+      "uncategorized strengths weaknesses actions";
+  }
+}
+
+/* High DPI desktop screens */
+@media (min-width: 1024px) and (-webkit-min-device-pixel-ratio: 2) {
+  .parameter-button,
+  .btn,
+  .category-zone {
+    border-width: 1px;
+  }
+}
+
+/* Reduced motion on desktop */
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .parameter-button,
+  .category-zone,
+  .modal,
+  .btn {
+    transition: none;
+  }
+
+  .parameter-button:hover,
+  .btn:hover {
+    transform: none;
+  }
+
+  .parameter-button.dragging,
+  .category-zone.drag-over {
+    transform: none;
+  }
+}
+
+/* Dark mode desktop adjustments */
+@media (min-width: 1024px) and (prefers-color-scheme: dark) {
+  .desktop-sidebar {
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .context-menu {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .tooltip {
+    background: var(--color-text);
+    color: var(--color-surface);
+  }
+
+  .desktop-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-color: var(--color-surface);
+  }
+
+  .desktop-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-secondary);
+  }
+}

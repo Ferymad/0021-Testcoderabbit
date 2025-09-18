@@ -1,0 +1,452 @@
+/* Tablet Responsive Styles - 768-1024px screens */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Base tablet styles */
+  html {
+    font-size: 15px;
+  }
+
+  /* Container adjustments */
+  .container,
+  .container-fluid {
+    padding: 0 16px;
+  }
+
+  .container-narrow {
+    max-width: 700px;
+    padding: 0 16px;
+  }
+
+  /* App layout */
+  .app-header {
+    padding: 12px 20px;
+  }
+
+  .app-main {
+    padding: 16px;
+    max-width: 1000px;
+  }
+
+  .app-footer {
+    padding: 12px 20px;
+  }
+
+  /* Workspace layout - hybrid approach */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "uncategorized actions"
+      "strengths weaknesses";
+    gap: 20px;
+    min-height: 500px;
+  }
+
+  .workspace.single-column {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "uncategorized"
+      "main-area"
+      "actions";
+  }
+
+  .uncategorized-area {
+    grid-area: uncategorized;
+  }
+
+  .main-area {
+    grid-area: main-area;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .strengths-area {
+    grid-area: strengths;
+  }
+
+  .weaknesses-area {
+    grid-area: weaknesses;
+  }
+
+  .actions-area {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Toolbar - tablet optimized */
+  .toolbar {
+    padding: 12px 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-left,
+  .toolbar-center,
+  .toolbar-right {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .toolbar-center {
+    justify-content: center;
+  }
+
+  /* Parameter buttons - tablet optimized */
+  .parameter-button {
+    min-width: 110px;
+    min-height: 42px;
+    font-size: 14px;
+    padding: 7px 14px;
+    margin: 3px;
+  }
+
+  .parameter-button.has-image {
+    min-width: 90px;
+    min-height: 90px;
+    padding: 7px;
+  }
+
+  .parameter-button .parameter-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .parameter-button .parameter-text {
+    font-size: 12px;
+  }
+
+  /* Category zones - tablet optimized */
+  .category-zone {
+    min-height: 180px;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 14px;
+  }
+
+  .category-header {
+    margin-bottom: 14px;
+  }
+
+  .category-title {
+    font-size: 19px;
+  }
+
+  .category-count {
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+
+  .category-parameters {
+    gap: 7px;
+    min-height: 55px;
+  }
+
+  .category-parameters.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 10px;
+  }
+
+  /* Modal adjustments */
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .modal {
+    max-width: 600px;
+    max-height: 85vh;
+    border-radius: 16px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 18px 20px;
+  }
+
+  .modal-title {
+    font-size: 19px;
+  }
+
+  .modal-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .modal-footer .btn {
+    width: auto;
+    min-width: 100px;
+  }
+
+  /* Form adjustments */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    padding: 11px 15px;
+    font-size: 15px;
+  }
+
+  .file-upload-area {
+    padding: 20px;
+  }
+
+  .file-upload-icon {
+    font-size: 28px;
+  }
+
+  .image-preview-item {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* Button adjustments */
+  .btn {
+    padding: 11px 22px;
+    font-size: 14px;
+    min-height: 42px;
+  }
+
+  .btn-small {
+    padding: 7px 14px;
+    font-size: 13px;
+    min-height: 34px;
+  }
+
+  /* Touch optimizations for tablet */
+  .parameter-button,
+  .btn,
+  .category-action-btn,
+  .modal-close {
+    min-height: 42px;
+    min-width: 42px;
+  }
+
+  /* Drag and drop adjustments */
+  .category-zone.drag-over {
+    transform: scale(1.015);
+  }
+
+  .parameter-button.dragging {
+    transform: rotate(4deg) scale(1.04);
+  }
+
+  /* Navigation - tablet friendly */
+  .category-actions {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .category-zone:hover .category-actions {
+    opacity: 1;
+  }
+
+  .category-action-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  /* Typography adjustments */
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 19px; }
+  h4 { font-size: 17px; }
+  h5 { font-size: 15px; }
+  h6 { font-size: 14px; }
+
+  /* Spacing adjustments */
+  .p-6 { padding: 18px; }
+  .p-4 { padding: 12px; }
+  .m-6 { margin: 18px; }
+  .m-4 { margin: 12px; }
+  .gap-6 { gap: 18px; }
+  .gap-4 { gap: 12px; }
+
+  /* Hide elements on tablet */
+  .tablet-hidden {
+    display: none !important;
+  }
+
+  /* Show tablet-only elements */
+  .tablet-only {
+    display: block !important;
+  }
+
+  /* Tablet-specific grid layouts */
+  .tablet-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .tablet-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  /* Sidebar layout for tablets */
+  .tablet-sidebar-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 20px;
+  }
+
+  .tablet-sidebar {
+    background: var(--color-surface);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+  }
+
+  .tablet-main-content {
+    min-height: 400px;
+  }
+
+  /* Improved hover states for tablet */
+  .parameter-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .category-zone:hover {
+    border-color: var(--color-primary);
+  }
+
+  /* Better touch feedback */
+  .parameter-button:active {
+    transform: scale(0.98);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Scrollable areas with better scrollbars */
+  .tablet-scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .tablet-scroll::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  .tablet-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .tablet-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 3px;
+  }
+
+  .tablet-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-secondary);
+  }
+}
+
+/* Portrait tablet orientation */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "uncategorized"
+      "actions"
+      "strengths"
+      "weaknesses";
+  }
+
+  .main-area {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-area {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* Landscape tablet orientation */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .workspace {
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-areas:
+      "uncategorized main-area actions";
+  }
+
+  .main-area {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .category-zone {
+    min-height: 140px;
+  }
+
+  .actions-area {
+    max-width: 200px;
+  }
+}
+
+/* iPad specific optimizations */
+@media (min-width: 768px) and (max-width: 1024px) and (-webkit-min-device-pixel-ratio: 2) {
+  .parameter-button,
+  .btn,
+  .category-zone {
+    border-width: 1px;
+  }
+
+  /* Optimize for Apple Pencil if supported */
+  @supports (touch-action: manipulation) {
+    .parameter-button,
+    .category-zone {
+      touch-action: manipulation;
+    }
+  }
+}
+
+/* High contrast mode on tablet */
+@media (min-width: 768px) and (max-width: 1024px) and (prefers-contrast: high) {
+  .parameter-button,
+  .category-zone,
+  .btn {
+    border-width: 2px;
+    font-weight: 600;
+  }
+}
+
+/* Reduced motion on tablet */
+@media (min-width: 768px) and (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .parameter-button,
+  .category-zone,
+  .modal {
+    transition: none;
+  }
+
+  .parameter-button.dragging,
+  .category-zone.drag-over {
+    transform: none;
+  }
+}
+
+/* Dark mode tablet adjustments */
+@media (min-width: 768px) and (max-width: 1024px) and (prefers-color-scheme: dark) {
+  .tablet-sidebar {
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+  }
+
+  .tablet-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+  }
+
+  .tablet-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-secondary);
+  }
+}
