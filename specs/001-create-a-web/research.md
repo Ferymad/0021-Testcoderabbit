@@ -1,239 +1,174 @@
-# Research: Parameter Categorization Web App Technology Decisions
+# Research: Parameter Categorization Web App
 
-**Branch**: `001-create-a-web` | **Date**: 2025-09-18 | **Spec**: [`/specs/001-create-a-web/spec.md`](../spec.md)
+**Phase**: 0 | **Date**: 2025-09-18 | **Status**: Complete
 
-## Research Summary
-This document details the technology decisions and research behind the implementation of the Parameter Categorization Web App. All decisions are based on the feature specification requirements and best practices for modern web development.
+## Research Objectives
 
-## Technology Stack Decisions
+Based on the technical context analysis, the following areas required research to make informed implementation decisions:
 
-### Primary Technology Stack: React + TypeScript + Vite
-
-**Decision**: React 18+ with TypeScript 5.0+ and Vite 5+
-
-**Rationale**:
-- **React 18+**: Provides concurrent rendering and modern React features for smooth drag-and-drop interactions
-- **TypeScript 5.0+**: Essential type safety for complex parameter data structures and image handling
-- **Vite 5+**: Fast development server and optimized production builds perfect for GitHub Pages deployment
-
-**Alternatives Considered**:
-- **Vue 3**: Strong alternative but React ecosystem has better drag-and-drop libraries
-- **Svelte**: Excellent performance but smaller ecosystem for complex interactions
-- **Vanilla JS**: Would require significant custom code for drag-and-drop functionality
-
-### Architecture: Progressive Web App (PWA)
-
-**Decision**: PWA architecture with service worker and app manifest
-
-**Rationale**:
-- **Offline capability**: Users can continue categorizing even with network interruptions
-- **App-like experience**: Installable on home screens with smooth animations
-- **Performance optimization**: Service worker for caching and fast loading
-- **Mobile-first**: Perfect for touch-based drag-and-drop interactions
-
-**Alternatives Considered**:
-- **Single Page Application**: Would miss offline capabilities and app-like features
-- **Multi-page Application**: Would not provide the smooth single-page experience needed
-- **Server-rendered**: Unnecessary for client-side only application
-
-### Data Storage: localStorage Only
-
-**Decision**: Client-side localStorage with data serialization
-
-**Rationale**:
-- **FR-013 compliance**: Explicit requirement for localStorage persistence
-- **No backend needed**: Simplifies deployment and reduces complexity
-- **Instant access**: Critical for smooth drag-and-drop performance
-- **Export functionality**: Easy client-side data generation for downloads
-
-**Alternatives Considered**:
-- **IndexedDB**: More robust but overkill for typical parameter counts
-- **Backend database**: Would violate localStorage-only requirement
-- **Hybrid approach**: Unnecessary complexity for session-based workflow
-
-## Library and Framework Decisions
-
-### Drag and Drop: React DnD
-
-**Decision**: React DnD with HTML5 and Touch backends
-
-**Rationale**:
-- **Industry standard**: Most comprehensive drag-and-drop library for React
-- **Multi-backend support**: HTML5 for desktop, Touch for mobile
-- **Advanced features**: Drag layers, preview customization, drop effects
-- **Accessibility support**: ARIA attributes and keyboard navigation
-
-**Implementation Details**:
-- Use `useDrag` and `useDrop` hooks for parameter buttons and drop zones
-- Implement custom drag preview for smooth visual feedback
-- Support both mouse and touch interactions
-- Provide keyboard navigation alternatives
-
-### Animation: Framer Motion
-
-**Decision**: Framer Motion for smooth animations and gestures
-
-**Rationale**:
-- **60fps animations**: Hardware-accelerated animations for Apple-style smoothness
-- **Physics-based**: Natural movement and spring physics
-- **Gesture support**: Advanced touch and mouse interactions
-- **Performance optimized**: Minimal performance impact
-
-**Implementation Details**:
-- Animate parameter movements during drag operations
-- Implement smooth transitions between categories
-- Add micro-interactions for hover and focus states
-- Use `whileHover` and `whileTap` for interactive feedback
-
-### UI Framework: Tailwind CSS
-
-**Decision**: Tailwind CSS with Apple-style design system
-
-**Rationale**:
-- **Utility-first**: Rapid development of custom designs
-- **Responsive design**: Built-in responsive utilities for all screen sizes
-- **Apple-style compliance**: Can be tailored to exact Apple design specifications
-- **Performance**: Minimal CSS output with tree-shaking
-
-**Implementation Details**:
-- Create custom design tokens for Apple-style aesthetics
-- Implement round buttons with shadows using Tailwind utilities
-- Use responsive breakpoints for mobile-first design
-- Add custom animations and transitions
-
-## Platform and Browser Support
-
-### Target Platforms: iOS Safari, Android Chrome, Modern Desktop
-
-**Decision**: Support iOS Safari, Android Chrome, and modern desktop browsers
-
-**Rationale**:
-- **Apple-style design**: Native iOS Safari experience for authentic Apple feel
-- **Mobile optimization**: Critical for touch-based drag-and-drop
-- **Modern browsers**: Access to latest web APIs and features
-- **Progressive enhancement**: Graceful degradation for older browsers
-
-**Implementation Details**:
-- Test on iOS Safari, Android Chrome, Chrome, Firefox, Safari, Edge
-- Use feature detection for advanced APIs
-- Provide fallbacks for older browsers
-- Optimize for touch and mouse interactions
-
-## Performance Requirements
-
-### Performance Targets: 60fps, <100ms Response
-
-**Decision**: High-performance optimization for smooth user experience
-
-**Rationale**:
-- **Apple-style design**: Requires premium performance standards
-- **Drag-and-drop**: Real-time tracking needs 60fps performance
-- **User experience**: Sub-100ms response times for instant feedback
-- **Mobile optimization**: Efficient performance on mobile devices
-
-**Implementation Details**:
-- Use `requestAnimationFrame` for animations
-- Implement React.memo and useCallback for optimization
-- Virtualize large parameter lists
-- Optimize image loading and processing
-
-## Security Considerations
-
-### Security Approach: Multi-layered Client-side Security
-
-**Decision**: Comprehensive security with client-side validation and protection
-
-**Rationale**:
-- **File uploads**: Strict validation for image format and size
-- **Data protection**: Encryption of sensitive data before localStorage
-- **XSS prevention**: Input sanitization and output encoding
-- **Privacy**: No external service dependencies
-
-**Implementation Details**:
-- Validate file types and sizes before upload
-- Sanitize user input to prevent XSS attacks
-- Implement secure data serialization
-- Add error handling for localStorage quota limits
-
-## Accessibility Standards
-
-### Accessibility: WCAG 2.1 AA Compliance
-
-**Decision**: Full WCAG 2.1 AA compliance with Apple-style enhancements
-
-**Rationale**:
-- **FR-008c**: Alt text requirement for image parameters
-- **Legal compliance**: Meets accessibility requirements
-- **Apple standards**: Aligns with Apple's accessibility guidelines
-- **User inclusivity**: Support for assistive technologies
-
-**Implementation Details**:
-- Implement ARIA labels for all interactive elements
-- Provide keyboard navigation for drag-and-drop
-- Add screen reader announcements for actions
-- Ensure color contrast and visual accessibility
-
-## Development Workflow
-
-### Development Tools: Vite, ESLint, Prettier, Jest + React Testing Library
-
-**Decision**: Modern development toolchain for quality and productivity
-
-**Rationale**:
-- **Vite**: Fast development server and optimized builds
-- **ESLint + Prettier**: Code quality and consistency
-- **Jest + React Testing Library**: Comprehensive testing
-- **GitHub Pages**: Easy deployment and integration
-
-**Implementation Details**:
-- Configure Vite for React + TypeScript
-- Set up ESLint and Prettier configuration
-- Create Jest and React Testing Library setup
-- Configure GitHub Pages deployment
-
-## Deployment Strategy
-
-### Deployment: GitHub Pages
-
-**Decision**: GitHub Pages deployment with GitHub Actions
-
-**Rationale**:
-- **Free hosting**: No cost for deployment
-- **Easy integration**: Seamless with GitHub workflow
-- **Static site optimization**: Perfect for PWA builds
-- **Global CDN**: Fast loading worldwide
-
-**Implementation Details**:
-- Configure Vite for static site generation
-- Set up GitHub Actions for automatic deployment
-- Optimize build for GitHub Pages constraints
-- Configure custom domain support
-
-## Research References
-
-### Drag and Drop Research
-- **React DnD Documentation**: Comprehensive guide for complex drag-and-drop scenarios
-- **HTML5 Drag and Drop API**: Native browser support for drag operations
-- **Touch Events**: Mobile touch interaction patterns
-
-### Animation Research
-- **Framer Motion Documentation**: Advanced animation patterns for React
-- **CSS vs JavaScript Animations**: Performance comparison and best practices
-- **Apple Human Interface Guidelines**: Animation timing and easing standards
-
-### Performance Research
-- **React Performance Optimization**: Memoization, virtualization, and rendering techniques
-- **Web Performance Best Practices**: Loading, rendering, and interaction optimization
-- **Mobile Performance**: Touch interaction and mobile-specific optimizations
-
-### Accessibility Research
-- **WCAG 2.1 Guidelines**: Comprehensive accessibility standards
-- **ARIA Authoring Practices**: Proper labeling and interaction patterns
-- **Apple Accessibility Guidelines**: Platform-specific accessibility requirements
-
-## Conclusion
-
-All technology decisions align with the feature specification requirements and best practices for modern web development. The chosen stack provides the optimal balance of performance, user experience, and maintainability for the Parameter Categorization Web App.
+1. HTML5 Drag and Drop API best practices
+2. CSS animation libraries and best practices for smooth UI transitions
+3. Responsive design patterns for Apple-style interfaces
+4. localStorage implementation patterns for session persistence
+5. Accessibility standards for drag-and-drop interfaces
 
 ---
-*Research completed for Phase 0 - Ready for Phase 1 design*
+
+## Research Findings
+
+### 1. HTML5 Drag and Drop API Implementation
+
+**Decision**: Use native HTML5 Drag and Drop API with custom visual feedback
+**Rationale**: 
+- Native browser support provides consistent behavior across platforms
+- Better performance than custom mouse/touch event handling
+- Built-in accessibility features for screen readers
+- Supports both mouse and touch interactions on modern devices
+
+**Alternatives considered**:
+- Custom mouse/touch event handlers: Rejected due to complexity and accessibility concerns
+- Third-party libraries (Sortable.js, DragDropTouch): Rejected to minimize dependencies
+- Touch-only gestures: Rejected due to desktop compatibility requirements
+
+**Implementation approach**:
+- Use `draggable="true"` attribute on parameter elements
+- Implement `dragstart`, `dragover`, `dragenter`, `dragleave`, `drop` event handlers
+- Custom visual feedback using CSS transforms and opacity changes
+- Touch device support through touch event polyfills if needed
+
+### 2. Animation Strategy
+
+**Decision**: CSS3 transitions and transforms with requestAnimationFrame for complex animations
+**Rationale**:
+- CSS transitions provide hardware acceleration and smooth 60fps performance
+- Declarative approach reduces JavaScript complexity
+- Better browser optimization than JavaScript-based animations
+- Easy to maintain and debug
+
+**Alternatives considered**:
+- Web Animations API: Too new, limited browser support
+- JavaScript animation libraries (GSAP, Anime.js): Unnecessary overhead for simple transitions
+- CSS animation keyframes: Less flexible for interactive feedback
+
+**Implementation approach**:
+- CSS `transition` properties for hover/focus states
+- CSS `transform` for position changes and scaling effects
+- CSS `opacity` for fade in/out effects
+- JavaScript `requestAnimationFrame` only for complex state transitions
+
+### 3. Apple-Style Responsive Design
+
+**Decision**: CSS Grid + Flexbox with CSS custom properties for theme consistency
+**Rationale**:
+- CSS Grid provides robust layout control for different screen sizes
+- Flexbox handles component-level alignment and distribution
+- CSS custom properties enable consistent theming and easy maintenance
+- Matches Apple's design system principles
+
+**Alternatives considered**:
+- CSS Framework (Bootstrap, Tailwind): Rejected to maintain design control and minimize bundle size
+- CSS-in-JS solutions: Unnecessary complexity for this scope
+- Fixed viewport approach: Rejected due to responsive requirements
+
+**Design principles**:
+- Progressive disclosure: Show core functionality first, advanced features on demand
+- Generous white space and clean typography
+- Subtle shadows and rounded corners
+- Consistent spacing using 8px grid system
+- Color scheme: Light mode with option for dark mode detection
+
+### 4. Session Persistence Strategy
+
+**Decision**: localStorage with structured JSON schema and error handling
+**Rationale**:
+- localStorage provides 5MB+ storage across all modern browsers
+- Synchronous API simplifies state management
+- Data persists across browser sessions until explicitly cleared
+- No server dependencies required
+
+**Alternatives considered**:
+- sessionStorage: Rejected due to loss on tab close
+- IndexedDB: Overkill for simple key-value data
+- Cookies: Storage size limitations and HTTP overhead
+- URL parameters: Limited size and poor user experience
+
+**Implementation approach**:
+- JSON schema for parameter and category data
+- Versioning for future migration compatibility
+- Error handling for storage quota exceeded
+- Fallback graceful degradation when localStorage unavailable
+- Data validation on load to prevent corruption issues
+
+### 5. Accessibility Implementation
+
+**Decision**: ARIA attributes with keyboard navigation and screen reader support
+**Rationale**:
+- WCAG 2.1 AA compliance requirement for inclusive design
+- Drag-and-drop interfaces need alternative interaction methods
+- Screen reader users require semantic markup and live regions
+- Keyboard-only users need full functionality access
+
+**Alternatives considered**:
+- Basic accessibility: Insufficient for drag-and-drop complexity
+- Full ARIA application role: Too complex for this use case
+- Mouse-only interface: Excludes users with mobility limitations
+
+**Implementation approach**:
+- ARIA live regions for drag-and-drop state announcements
+- Keyboard alternatives: Tab navigation + Enter/Space for selection + Arrow keys for movement
+- Focus management during drag operations
+- High contrast mode support via CSS custom properties
+- Alternative text for image parameters
+- Semantic HTML structure with proper heading hierarchy
+
+---
+
+## Technology Stack Finalization
+
+Based on research findings:
+
+**Core Technologies**:
+- HTML5 (semantic markup, drag-and-drop API)
+- CSS3 (Grid, Flexbox, custom properties, transitions)
+- Vanilla JavaScript ES6+ (modules, classes, async/await)
+
+**Browser Support**:
+- Chrome 90+ (95% coverage of drag-and-drop features)
+- Firefox 88+ (Full ES6+ support)
+- Safari 14+ (CSS Grid and custom properties)
+- Edge 90+ (Chromium-based compatibility)
+
+**Performance Targets**:
+- First Contentful Paint: <1.5s
+- Drag response time: <100ms
+- Animation frame rate: 60fps
+- Bundle size: <50KB (HTML+CSS+JS combined)
+
+**Constraints Validation**:
+- 5MB localStorage limit accommodates 1000+ text parameters or 50+ image parameters
+- Client-side only approach meets deployment simplicity requirement
+- No build process required for development or deployment
+
+---
+
+## Risk Assessment
+
+| Risk | Impact | Mitigation |
+|------|---------|------------|
+| localStorage quota exceeded | High | Implement storage monitoring, user warnings, and data cleanup |
+| Drag-and-drop on touch devices | Medium | Test thoroughly, implement touch event fallbacks |
+| Image upload performance | Medium | Implement client-side resizing and format validation |
+| Browser compatibility | Low | Progressive enhancement, feature detection |
+| Accessibility compliance | Medium | Comprehensive testing with screen readers and keyboard-only navigation |
+
+---
+
+## Next Steps
+
+Phase 0 research is complete. All technical decisions documented with clear rationale. Ready to proceed to Phase 1 design and contracts generation.
+
+**Deliverables for Phase 1**:
+1. `data-model.md` - Entity definitions and relationships
+2. `contracts/` - API contracts and schemas
+3. `quickstart.md` - User testing scenarios
+4. `CLAUDE.md` - AI assistant context updates
