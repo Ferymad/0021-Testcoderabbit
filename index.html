@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Parameter Categorization Web App - Drag and drop parameters into Strengths and Weaknesses categories">
+    <meta name="keywords" content="parameter categorization, drag and drop, strengths, weaknesses">
+    <meta name="author" content="Parameter Categorization App">
+    <title>Parameter Categorization App</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="src/styles/main.css" as="style">
+    <link rel="preload" href="src/js/app.js" as="script">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/components/buttons.css">
+    <link rel="stylesheet" href="src/styles/components/categories.css">
+    <link rel="stylesheet" href="src/styles/components/modals.css">
+    <link rel="stylesheet" href="src/styles/layout/grid.css">
+    <link rel="stylesheet" href="src/styles/animations.css">
+    <link rel="stylesheet" href="src/styles/responsive/mobile.css">
+    <link rel="stylesheet" href="src/styles/responsive/tablet.css">
+    <link rel="stylesheet" href="src/styles/responsive/desktop.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#007AFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Application header -->
+    <header class="app-header" role="banner">
+        <div class="header-content">
+            <h1 class="app-title">Parameter Categorization</h1>
+            <div class="header-controls">
+                <button id="settings-btn" class="control-btn" aria-label="Open settings">
+                    <span class="icon-settings" aria-hidden="true"></span>
+                </button>
+                <button id="help-btn" class="control-btn" aria-label="Open help">
+                    <span class="icon-help" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main application content -->
+    <main id="main-content" class="app-main" role="main">
+        <!-- Toolbar with action buttons -->
+        <section id="toolbar" class="toolbar" role="toolbar" aria-label="Action controls">
+            <div class="toolbar-left">
+                <button id="add-text-btn" class="btn btn-primary" type="button">
+                    <span class="icon-plus" aria-hidden="true">+</span>
+                    Add Text Parameter
+                </button>
+                <button id="add-image-btn" class="btn btn-secondary" type="button">
+                    <span class="icon-image" aria-hidden="true">🖼️</span>
+                    Add Image Parameter
+                </button>
+            </div>
+
+            <div class="toolbar-center">
+                <div class="session-stats">
+                    <span id="total-count">0</span> parameters
+                </div>
+            </div>
+
+            <div class="toolbar-right">
+                <button id="clear-session-btn" class="btn btn-secondary" type="button">
+                    <span class="icon-refresh" aria-hidden="true">🔄</span>
+                    Clear All
+                </button>
+                <button id="export-btn" class="btn btn-secondary" type="button">
+                    <span class="icon-download" aria-hidden="true">⬇️</span>
+                    Export
+                </button>
+                <button id="import-btn" class="btn btn-secondary" type="button">
+                    <span class="icon-upload" aria-hidden="true">⬆️</span>
+                    Import
+                </button>
+            </div>
+        </section>
+
+        <!-- Parameters and categorization workspace -->
+        <section class="workspace" aria-label="Parameter categorization workspace">
+            <!-- Uncategorized parameters area -->
+            <div class="uncategorized-area">
+                <div class="category-zone" id="uncategorized-zone" data-category="uncategorized">
+                    <div class="category-header">
+                        <h2 class="category-title">Parameters</h2>
+                        <div class="category-count">0</div>
+                    </div>
+                    <div class="category-parameters">
+                        <!-- Uncategorized parameters will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main categorization area -->
+            <div class="main-area">
+                <!-- Strengths category -->
+                <div class="strengths-area">
+                    <div class="category-zone strengths" id="strengths-zone" data-category="strengths">
+                        <div class="category-header">
+                            <h2 class="category-title">
+                                <span class="category-icon" aria-hidden="true">✅</span>
+                                Strengths
+                            </h2>
+                            <div class="category-count">0</div>
+                        </div>
+                        <div class="category-parameters">
+                            <!-- Strengths parameters will be added here -->
+                        </div>
+                        <div class="drop-indicator" style="display: none;">
+                            <span class="drop-text">Drop strengths here</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weaknesses category -->
+                <div class="weaknesses-area">
+                    <div class="category-zone weaknesses" id="weaknesses-zone" data-category="weaknesses">
+                        <div class="category-header">
+                            <h2 class="category-title">
+                                <span class="category-icon" aria-hidden="true">❌</span>
+                                Weaknesses
+                            </h2>
+                            <div class="category-count">0</div>
+                        </div>
+                        <div class="category-parameters">
+                            <!-- Weaknesses parameters will be added here -->
+                        </div>
+                        <div class="drop-indicator" style="display: none;">
+                            <span class="drop-text">Drop weaknesses here</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions area -->
+            <div class="actions-area">
+                <button id="toggle-view-btn" class="btn btn-secondary" type="button">
+                    <span aria-hidden="true">🔄</span>
+                    Toggle View
+                </button>
+            </div>
+        </section>
+
+        <!-- Status and feedback -->
+        <section class="status-bar" role="status" aria-live="polite">
+            <div id="status-message" class="status-message"></div>
+            <div class="session-info">
+                <span id="session-stats" class="session-stats">0 parameters, last saved: never</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal dialogs -->
+    <div id="parameter-form-modal" class="modal-overlay" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">Add Parameter</h2>
+                <button class="modal-close" aria-label="Close dialog">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="parameter-form" class="parameter-form">
+                    <div class="form-group">
+                        <label for="parameter-text" class="form-label required">Parameter Text</label>
+                        <textarea id="parameter-text" name="text" class="form-input form-textarea"
+                                  placeholder="Enter parameter description..." required></textarea>
+                        <div class="form-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parameter-type" class="form-label">Type</label>
+                        <select id="parameter-type" name="type" class="form-input form-select">
+                            <option value="text">Text</option>
+                            <option value="image">Image</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="image-upload-group" style="display: none;">
+                        <label class="form-label">Parameter Image</label>
+                        <div class="file-upload-area">
+                            <div class="file-upload-icon">📁</div>
+                            <div class="file-upload-text">Click to upload or drag and drop</div>
+                            <div class="file-upload-hint">PNG, JPG, GIF up to 5MB</div>
+                            <input type="file" class="file-input" accept="image/*">
+                        </div>
+                        <div class="image-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parameter-category" class="form-label">Category</label>
+                        <select id="parameter-category" name="category" class="form-input form-select">
+                            <option value="uncategorized">Uncategorized</option>
+                            <option value="strengths">Strengths</option>
+                            <option value="weaknesses">Weaknesses</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="save-btn" form="parameter-form">Save Parameter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for image uploads -->
+    <input type="file"
+           id="image-file-input"
+           accept="image/*"
+           multiple
+           style="display: none;"
+           aria-label="Select image files">
+
+    <!-- Hidden file input for session imports -->
+    <input type="file"
+           id="import-file-input"
+           accept=".json"
+           style="display: none;"
+           aria-label="Select session file to import">
+
+    <!-- Loading indicator -->
+    <div id="loading-indicator" class="loading-indicator" aria-hidden="true">
+        <div class="loading-spinner"></div>
+        <span class="loading-text">Loading...</span>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="src/js/app.js"></script>
+
+    <!-- Service worker registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {
+                    // Service worker registration failed, continue without it
+                });
+            });
+        }
+    </script>
+</body>
+</html>
