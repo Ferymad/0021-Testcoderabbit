@@ -1,0 +1,242 @@
+/* Parameter Button Styles - Apple-inspired design */
+
+.parameter-button {
+  /* Base styling */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin: 4px;
+
+  /* Typography */
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  word-wrap: break-word;
+
+  /* Shape and borders */
+  border-radius: 22px;
+  border: 2px solid var(--color-border);
+
+  /* Colors */
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  /* Effects */
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* Interactions */
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+
+  /* Transitions */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Interactive states */
+.parameter-button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+  border-color: var(--color-primary);
+}
+
+.parameter-button:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+.parameter-button:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Dragging states */
+.parameter-button.dragging {
+  cursor: grabbing;
+  opacity: 0.8;
+  transform: rotate(5deg) scale(1.05);
+  z-index: 1000;
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.parameter-button.drag-preview {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Category-specific styling */
+.parameter-button[data-category="strengths"] {
+  border-color: var(--color-success);
+  background: linear-gradient(135deg, var(--color-success-light), var(--color-surface));
+}
+
+.parameter-button[data-category="weaknesses"] {
+  border-color: var(--color-danger);
+  background: linear-gradient(135deg, var(--color-danger-light), var(--color-surface));
+}
+
+.parameter-button[data-category="uncategorized"] {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Image parameters */
+.parameter-button.has-image {
+  flex-direction: column;
+  min-width: 100px;
+  min-height: 100px;
+  padding: 8px;
+}
+
+.parameter-button .parameter-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+.parameter-button .parameter-text {
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+/* Size variants */
+.parameter-button.size-small {
+  min-width: 80px;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 16px;
+}
+
+.parameter-button.size-large {
+  min-width: 160px;
+  min-height: 56px;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 28px;
+}
+
+/* Delete button */
+.parameter-button .delete-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parameter-button:hover .delete-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.parameter-button .delete-btn:hover {
+  background: var(--color-danger-dark);
+  transform: scale(1.1);
+}
+
+/* Accessibility */
+.parameter-button[aria-selected="true"] {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.2),
+    0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Animations */
+@keyframes parameter-create {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.parameter-button.creating {
+  animation: parameter-create 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes parameter-delete {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.parameter-button.deleting {
+  animation: parameter-delete 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .parameter-button {
+    border-width: 3px;
+    font-weight: 600;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .parameter-button {
+    transition: none;
+  }
+
+  .parameter-button.creating,
+  .parameter-button.deleting {
+    animation: none;
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .parameter-button {
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.3),
+      0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .parameter-button:hover {
+    box-shadow:
+      0 4px 6px rgba(0, 0, 0, 0.3),
+      0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+}
