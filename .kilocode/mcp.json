@@ -8,7 +8,10 @@
       ],
       "env": {
         "DEFAULT_MINIMUM_TOKENS": ""
-      }
+      },
+      "alwaysAllow": [
+        "resolve-library-id"
+      ]
     },
     "brave-search": {
       "command": "npx",
@@ -18,7 +21,11 @@
       ],
       "env": {
         "BRAVE_API_KEY": "BSAH4M5nw8uPSdrhTXUCGc2SQUVYUF5"
-      }
+      },
+      "alwaysAllow": [
+        "brave_web_search",
+        "context7"
+      ]
     }
   }
 }
