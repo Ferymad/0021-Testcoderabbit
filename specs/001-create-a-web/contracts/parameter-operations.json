@@ -1,0 +1,174 @@
+{
+  "title": "Parameter Operations Contract",
+  "version": "1.0.0",
+  "description": "Client-side data contracts for parameter management operations",
+  "operations": {
+    "createParameter": {
+      "description": "Create a new parameter (text or image)",
+      "input": {
+        "type": "object",
+        "required": ["type", "content"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["text", "image"],
+            "description": "Parameter type"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text content (1-100 chars) or image data URL"
+          },
+          "altText": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Required for images, accessibility text"
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number", "minimum": 0},
+              "y": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["id", "type", "content", "category", "position", "createdAt"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "type": {"type": "string", "enum": ["text", "image"]},
+          "content": {"type": "string"},
+          "altText": {"type": "string"},
+          "category": {"type": ["string", "null"], "enum": ["strengths", "weaknesses", null]},
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "zIndex": {"type": "number"}
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "isExample": {"type": "boolean"},
+              "originalFileName": {"type": "string"},
+              "fileSize": {"type": "number"},
+              "mimeType": {"type": "string"}
+            }
+          },
+          "createdAt": {"type": "number"},
+          "updatedAt": {"type": "number"}
+        }
+      },
+      "errors": [
+        {
+          "code": "INVALID_INPUT",
+          "message": "Invalid parameter data provided",
+          "conditions": ["Missing required fields", "Invalid content length", "Invalid image format"]
+        },
+        {
+          "code": "STORAGE_FULL",
+          "message": "Cannot create parameter, storage limit reached",
+          "conditions": ["localStorage quota exceeded", "Maximum parameter count reached"]
+        }
+      ]
+    },
+    "updateParameter": {
+      "description": "Update existing parameter content or position",
+      "input": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "content": {"type": "string"},
+          "altText": {"type": "string"},
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number", "minimum": 0},
+              "y": {"type": "number", "minimum": 0},
+              "zIndex": {"type": "number"}
+            }
+          }
+        }
+      },
+      "output": {
+        "$ref": "#/operations/createParameter/output"
+      },
+      "errors": [
+        {
+          "code": "PARAMETER_NOT_FOUND",
+          "message": "Parameter with specified ID does not exist"
+        },
+        {
+          "code": "INVALID_UPDATE",
+          "message": "Cannot update parameter with provided data"
+        }
+      ]
+    },
+    "deleteParameter": {
+      "description": "Remove parameter from session",
+      "input": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "success": {"type": "boolean"},
+          "deletedId": {"type": "string"}
+        }
+      },
+      "errors": [
+        {
+          "code": "PARAMETER_NOT_FOUND",
+          "message": "Parameter with specified ID does not exist"
+        },
+        {
+          "code": "CANNOT_DELETE_LAST",
+          "message": "Cannot delete the last remaining parameter"
+        }
+      ]
+    },
+    "categorizeParameter": {
+      "description": "Assign parameter to a category (drag-and-drop operation)",
+      "input": {
+        "type": "object",
+        "required": ["parameterId", "categoryId"],
+        "properties": {
+          "parameterId": {"type": "string", "format": "uuid"},
+          "categoryId": {
+            "type": ["string", "null"],
+            "enum": ["strengths", "weaknesses", null],
+            "description": "null removes from category"
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"}
+            }
+          }
+        }
+      },
+      "output": {
+        "$ref": "#/operations/createParameter/output"
+      },
+      "errors": [
+        {
+          "code": "PARAMETER_NOT_FOUND",
+          "message": "Parameter with specified ID does not exist"
+        },
+        {
+          "code": "INVALID_CATEGORY",
+          "message": "Category does not exist or is invalid"
+        }
+      ]
+    }
+  }
+}

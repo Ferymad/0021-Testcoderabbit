@@ -1,0 +1,206 @@
+{
+  "title": "Session Operations Contract",
+  "version": "1.0.0",
+  "description": "Client-side data contracts for session and storage management operations",
+  "operations": {
+    "loadSession": {
+      "description": "Load session data from localStorage",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Optional session ID, defaults to current session"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["id", "version", "parameters", "categories", "settings", "metadata"],
+        "properties": {
+          "id": {"type": "string"},
+          "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+          "parameters": {
+            "type": "array",
+            "items": {"$ref": "../parameter-operations.json#/operations/createParameter/output"},
+            "maxItems": 100
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "parameters", "dropZone", "stats"],
+              "properties": {
+                "id": {"type": "string", "enum": ["strengths", "weaknesses"]},
+                "label": {"type": "string"},
+                "description": {"type": "string"},
+                "parameters": {
+                  "type": "array",
+                  "items": {"type": "string", "format": "uuid"}
+                },
+                "dropZone": {
+                  "type": "object",
+                  "properties": {
+                    "bounds": {
+                      "type": "object",
+                      "properties": {
+                        "x": {"type": "number", "minimum": 0},
+                        "y": {"type": "number", "minimum": 0},
+                        "width": {"type": "number", "minimum": 1},
+                        "height": {"type": "number", "minimum": 1}
+                      }
+                    },
+                    "isActive": {"type": "boolean"},
+                    "isHighlighted": {"type": "boolean"}
+                  }
+                },
+                "stats": {
+                  "type": "object",
+                  "properties": {
+                    "totalParameters": {"type": "number", "minimum": 0},
+                    "textParameters": {"type": "number", "minimum": 0},
+                    "imageParameters": {"type": "number", "minimum": 0},
+                    "lastUpdated": {"type": "number"}
+                  }
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "theme": {"type": "string", "enum": ["light", "dark", "auto"]},
+              "animationsEnabled": {"type": "boolean"},
+              "soundEnabled": {"type": "boolean"},
+              "accessibilityMode": {"type": "boolean"},
+              "autoSave": {"type": "boolean"}
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "createdAt": {"type": "number"},
+              "lastModified": {"type": "number"},
+              "totalActions": {"type": "number", "minimum": 0},
+              "lastBackup": {"type": "number"}
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "code": "STORAGE_UNAVAILABLE",
+          "message": "localStorage is not available in this browser"
+        },
+        {
+          "code": "SESSION_CORRUPTED",
+          "message": "Session data is corrupted and cannot be loaded"
+        },
+        {
+          "code": "VERSION_MISMATCH",
+          "message": "Session was created with incompatible app version"
+        }
+      ]
+    },
+    "saveSession": {
+      "description": "Persist current session to localStorage",
+      "input": {
+        "type": "object",
+        "required": ["session"],
+        "properties": {
+          "session": {"$ref": "#/operations/loadSession/output"},
+          "createBackup": {"type": "boolean", "default": true}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "success": {"type": "boolean"},
+          "savedAt": {"type": "number"},
+          "storageUsed": {"type": "number", "description": "Bytes used in localStorage"},
+          "backupCreated": {"type": "boolean"}
+        }
+      },
+      "errors": [
+        {
+          "code": "STORAGE_QUOTA_EXCEEDED",
+          "message": "Cannot save session, storage quota exceeded"
+        },
+        {
+          "code": "STORAGE_UNAVAILABLE",
+          "message": "localStorage is not available for writing"
+        }
+      ]
+    },
+    "clearSession": {
+      "description": "Reset session to default state with example parameters",
+      "input": {
+        "type": "object",
+        "properties": {
+          "preserveSettings": {"type": "boolean", "default": true}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "success": {"type": "boolean"},
+          "newSessionId": {"type": "string"},
+          "exampleParametersCount": {"type": "number"}
+        }
+      }
+    },
+    "exportSession": {
+      "description": "Export session data for download",
+      "input": {
+        "type": "object",
+        "properties": {
+          "format": {"type": "string", "enum": ["json", "csv"], "default": "json"},
+          "includeMetadata": {"type": "boolean", "default": false}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "data": {"type": "string", "description": "Formatted export data"},
+          "filename": {"type": "string"},
+          "mimeType": {"type": "string"},
+          "size": {"type": "number"}
+        }
+      }
+    },
+    "importSession": {
+      "description": "Import session data from file",
+      "input": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {"type": "string", "description": "JSON string of session data"},
+          "merge": {"type": "boolean", "default": false, "description": "Merge with current session or replace"}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "success": {"type": "boolean"},
+          "parametersImported": {"type": "number"},
+          "warnings": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      },
+      "errors": [
+        {
+          "code": "INVALID_FORMAT",
+          "message": "Import data is not in valid format"
+        },
+        {
+          "code": "VERSION_INCOMPATIBLE",
+          "message": "Import data version is not compatible"
+        }
+      ]
+    }
+  }
+}
