@@ -1,321 +1,284 @@
 # Data Model: Parameter Categorization Web App
 
-**Branch**: `001-create-a-web` | **Date**: 2025-09-18 | **Spec**: [`/specs/001-create-a-web/spec.md`](../spec.md)
+**Phase**: 1 | **Date**: 2025-09-18 | **Status**: Complete
 
-## Data Model Overview
+## Entity Overview
 
-This document defines the data structures and relationships for the Parameter Categorization Web App. The model is designed to support all functional requirements while maintaining simplicity and performance for client-side localStorage storage.
+This document defines the core entities, their relationships, and validation rules extracted from the feature specification requirements.
+
+---
 
 ## Core Entities
 
-### 1. Parameter
+### 1. Parameter Entity
 
-**Description**: A categorizable item that can be either text (word/phrase) or image, displayed as a draggable round button.
+**Description**: A categorizable item that can be either text or image, displayed as a draggable round button.
 
-**Fields**:
+**Properties**:
 ```typescript
 interface Parameter {
-  id: string;                    // Unique identifier for the parameter
-  type: 'text' | 'image';        // Parameter type: text or image
-  content: string;               // Text content or image data URL
-  altText?: string;              // Required for image parameters (FR-008c)
-  category: 'none' | 'strengths' | 'weaknesses'; // Current category assignment
-  createdAt: Date;               // Creation timestamp
-  updatedAt: Date;               // Last modification timestamp
-  metadata?: {
-    size?: number;               // File size in bytes (for images)
-    mimeType?: string;           // MIME type (for images)
-    originalName?: string;       // Original filename (for images)
-  };
+  id: string;                    // Unique identifier (UUID v4)
+  type: 'text' | 'image';       // Parameter type
+  content: string;              // Text content or image data URL
+  altText?: string;             // Required for images (accessibility)
+  category: CategoryType | null; // Current category assignment
+  position: Position;           // Display position coordinates
+  metadata: ParameterMetadata;  // Additional metadata
+  createdAt: number;            // Unix timestamp
+  updatedAt: number;            // Unix timestamp
+}
+
+interface ParameterMetadata {
+  isExample: boolean;           // True for pre-loaded examples
+  originalFileName?: string;    // For uploaded images
+  fileSize?: number;           // In bytes, for images
+  mimeType?: string;           // For images
+}
+
+interface Position {
+  x: number;                   // X coordinate (pixels)
+  y: number;                   // Y coordinate (pixels)
+  zIndex: number;              // Stacking order during drag
 }
 ```
 
 **Validation Rules**:
-- **FR-008**: Text parameters limited to 100 characters
-- **FR-008**: Image parameters limited to 5MB size
-- **FR-008c**: Image parameters must have altText
-- **FR-008b**: Image parameters must be valid formats (PNG, JPG, JPEG, GIF, SVG)
+- `id`: Must be unique across all parameters
+- `type`: Must be exactly 'text' or 'image'
+- `content`: 
+  - Text: 1-100 characters, no HTML tags
+  - Image: Valid data URL with supported MIME type
+- `altText`: Required when type is 'image', 1-200 characters
+- `category`: Must be valid CategoryType or null
+- `position`: Coordinates must be non-negative numbers
+- `metadata.fileSize`: Maximum 5MB (5,242,880 bytes) for images
+- `metadata.mimeType`: Must be 'image/png', 'image/jpeg', 'image/jpg', 'image/gif', or 'image/svg+xml'
 
 **State Transitions**:
-- `none` → `strengths` (when dropped in Strengths zone)
-- `none` → `weaknesses` (when dropped in Weaknesses zone)
-- `strengths` → `weaknesses` (when moved between categories)
-- `strengths` → `none` (when removed from category)
-- `weaknesses` → `strengths` (when moved between categories)
-- `weaknesses` → `none` (when removed from category)
+1. **Created** → Available for categorization
+2. **Dragging** → Being moved by user
+3. **Categorized** → Assigned to a category
+4. **Editing** → Text content being modified (text parameters only)
+5. **Deleted** → Removed from system
 
-### 2. Category
+### 2. Category Entity
 
-**Description**: A classification zone (Strengths or Weaknesses) where parameters can be placed.
+**Description**: Classification zones where parameters can be placed (Strengths or Weaknesses).
 
-**Fields**:
+**Properties**:
 ```typescript
+type CategoryType = 'strengths' | 'weaknesses';
+
 interface Category {
-  id: 'strengths' | 'weaknesses'; // Unique identifier
-  name: string;                  // Display name ("Strengths", "Weaknesses")
-  description: string;           // Category description
-  color: string;                 // Tailwind color class for styling
-  icon?: string;                 // Optional icon for visual representation
+  id: CategoryType;             // Fixed identifiers
+  label: string;               // Display name
+  description: string;         // Accessibility description
+  parameters: string[];        // Array of parameter IDs
+  dropZone: DropZoneConfig;    // Visual configuration
+  stats: CategoryStats;        // Usage statistics
+}
+
+interface DropZoneConfig {
+  bounds: Rectangle;           // Drop zone boundaries
+  isActive: boolean;          // Currently accepting drops
+  isHighlighted: boolean;     // Visual feedback state
+}
+
+interface Rectangle {
+  x: number;                  // Top-left X coordinate
+  y: number;                  // Top-left Y coordinate
+  width: number;              // Zone width
+  height: number;             // Zone height
+}
+
+interface CategoryStats {
+  totalParameters: number;    // Count of assigned parameters
+  textParameters: number;     // Count of text parameters
+  imageParameters: number;    // Count of image parameters
+  lastUpdated: number;        // Unix timestamp
 }
 ```
 
-**Static Categories**:
-```typescript
-const CATEGORIES: Category[] = [
-  {
-    id: 'strengths',
-    name: 'Strengths',
-    description: 'Positive attributes and capabilities',
-    color: 'bg-green-100 border-green-300',
-    icon: '✓'
-  },
-  {
-    id: 'weaknesses',
-    name: 'Weaknesses',
-    description: 'Areas for improvement and challenges',
-    color: 'bg-red-100 border-red-300',
-    icon: '⚠'
-  }
-];
-```
+**Validation Rules**:
+- `id`: Must be exactly 'strengths' or 'weaknesses'
+- `label`: Non-empty string, 1-50 characters
+- `parameters`: Array of valid parameter IDs that exist in system
+- `dropZone.bounds`: All values must be positive numbers
+- `stats.totalParameters`: Must equal `parameters.length`
 
-### 3. DropZone
+**Business Rules**:
+- Parameters can belong to at most one category
+- Categories cannot be deleted or renamed
+- Drop zones must not overlap
+- Maximum 1000 parameters per category (localStorage constraint)
 
-**Description**: Interactive area that accepts dragged parameters and provides visual feedback.
+### 3. Session Entity
 
-**Fields**:
-```typescript
-interface DropZone {
-  categoryId: 'strengths' | 'weaknesses'; // Associated category
-  isDragOver: boolean;                     // Visual feedback state
-  isValidDrop: boolean;                    // Whether current drag is valid
-  parameters: Parameter[];                 // Parameters currently in zone
-}
-```
+**Description**: Manages the current user session state and persistence.
 
-### 4. Session
-
-**Description**: Manages the current user session and application state.
-
-**Fields**:
+**Properties**:
 ```typescript
 interface Session {
-  id: string;                    // Unique session identifier
-  parameters: Parameter[];       // All parameters in current session
-  createdAt: Date;               // Session creation timestamp
-  lastActivity: Date;            // Last user interaction timestamp
-  isExported: boolean;           // Whether session has been exported
-  version: string;               // Application version for compatibility
+  id: string;                  // Session identifier
+  version: string;             // Data schema version
+  parameters: Parameter[];     // All parameters in session
+  categories: Category[];      // Category configurations
+  settings: SessionSettings;   // User preferences
+  metadata: SessionMetadata;   // Session information
+}
+
+interface SessionSettings {
+  theme: 'light' | 'dark' | 'auto';     // Color theme preference
+  animationsEnabled: boolean;           // Animation toggle
+  soundEnabled: boolean;               // Audio feedback toggle
+  accessibilityMode: boolean;          // Enhanced accessibility
+  autoSave: boolean;                   // Automatic saving
+}
+
+interface SessionMetadata {
+  createdAt: number;           // Session creation timestamp
+  lastModified: number;        // Last modification timestamp
+  totalActions: number;        // Count of user actions
+  lastBackup: number;          // Last backup timestamp
 }
 ```
 
-## Data Relationships
+**Validation Rules**:
+- `version`: Must match current schema version (semver format)
+- `parameters`: Maximum 100 parameters per session
+- `categories`: Must contain exactly 2 categories (strengths, weaknesses)
+- `metadata.totalActions`: Must be non-negative integer
 
-### Parameter ↔ Category
-- **One-to-Many**: Each parameter belongs to exactly one category (or none)
-- **Category contains multiple parameters**: Each category can contain zero or more parameters
-- **Relationship field**: `Parameter.category` links to `Category.id`
+### 4. Action Entity
 
-### Session ↔ Parameters
-- **One-to-Many**: Each session contains multiple parameters
-- **Session management**: All parameters are managed within the current session
-- **Persistence**: Session data is stored in localStorage
+**Description**: Represents user interactions for undo/redo functionality and analytics.
 
-## Data Storage Strategy
+**Properties**:
+```typescript
+type ActionType = 
+  | 'parameter_created'
+  | 'parameter_updated' 
+  | 'parameter_deleted'
+  | 'parameter_categorized'
+  | 'parameter_moved'
+  | 'session_cleared'
+  | 'data_exported'
+  | 'data_imported';
+
+interface Action {
+  id: string;                  // Unique action identifier
+  type: ActionType;            // Action classification
+  timestamp: number;           // When action occurred
+  parameterId?: string;        // Target parameter (if applicable)
+  previousState: any;          // State before action
+  newState: any;              // State after action
+  metadata: ActionMetadata;    // Additional context
+}
+
+interface ActionMetadata {
+  userAgent: string;          // Browser information
+  screenSize: string;         // Viewport dimensions
+  inputMethod: 'mouse' | 'touch' | 'keyboard'; // Interaction type
+  duration?: number;          // Action duration (ms)
+}
+```
+
+---
+
+## Entity Relationships
+
+```
+Session (1) ←→ (many) Parameters
+Session (1) ←→ (2) Categories  
+Category (1) ←→ (many) Parameters
+Session (1) ←→ (many) Actions
+Action (1) ←→ (0..1) Parameter
+```
+
+**Relationship Rules**:
+1. Each session contains exactly 2 categories (strengths, weaknesses)
+2. Parameters belong to one session and optionally one category
+3. Actions are logged for all state changes within a session
+4. Categories maintain referential integrity with parameters
+
+---
+
+## Data Storage Schema
 
 ### localStorage Structure
 ```typescript
-interface StorageData {
-  sessions: {
-    current: Session;           // Current active session
-    history: Session[];         // Previous sessions (optional feature)
-  };
-  settings: {
-    theme: 'light' | 'dark';    // User preference
-    maxParameters: number;      // Maximum allowed parameters
-    autoSave: boolean;          // Auto-save enabled/disabled
-  };
-  metadata: {
-    lastSync: Date;             // Last sync timestamp
-    version: string;            // Storage format version
-  };
+interface StorageSchema {
+  'param-app-session': Session;           // Current session
+  'param-app-backup': Session[];          // Session backups (last 5)
+  'param-app-settings': SessionSettings;  // Persistent settings
+  'param-app-version': string;           // Schema version
 }
 ```
 
-### Serialization Strategy
-- **JSON serialization**: All data structures are JSON-serializable
-- **Date handling**: ISO string format for dates
-- **Image data**: Base64 data URLs for localStorage compatibility
-- **Compression**: Consider LZ-string compression for large datasets
+### Storage Constraints
+- Total localStorage usage: <5MB
+- Session data: <4MB (allows for settings and backups)
+- Backup retention: 5 most recent sessions
+- Image data: Base64 encoded in parameter.content
 
-## Data Validation Rules
+---
 
-### Parameter Validation
-```typescript
-const validateParameter = (parameter: Partial<Parameter>): string[] => {
-  const errors: string[] = [];
-  
-  // Required fields
-  if (!parameter.id) errors.push('Parameter ID is required');
-  if (!parameter.type) errors.push('Parameter type is required');
-  if (!parameter.content) errors.push('Parameter content is required');
-  
-  // Type-specific validation
-  if (parameter.type === 'text') {
-    if (parameter.content && parameter.content.length > 100) {
-      errors.push('Text parameter must be 100 characters or less');
-    }
-  }
-  
-  if (parameter.type === 'image') {
-    if (!parameter.altText) {
-      errors.push('Image parameters require alt text');
-    }
-    if (parameter.metadata?.size && parameter.metadata.size > 5 * 1024 * 1024) {
-      errors.push('Image size must be 5MB or less');
-    }
-  }
-  
-  return errors;
-};
-```
+## Validation Rules Summary
 
-### Session Validation
-```typescript
-const validateSession = (session: Partial<Session>): string[] => {
-  const errors: string[] = [];
-  
-  if (!session.id) errors.push('Session ID is required');
-  if (!session.parameters) errors.push('Session parameters are required');
-  
-  // Validate all parameters in session
-  session.parameters?.forEach((param, index) => {
-    const paramErrors = validateParameter(param);
-    paramErrors.forEach(error => 
-      errors.push(`Parameter ${index}: ${error}`)
-    );
-  });
-  
-  return errors;
-};
-```
+### Cross-Entity Validation
+1. Parameter category references must exist in session categories
+2. Category parameter arrays must contain valid parameter IDs
+3. Session parameter count must not exceed 100
+4. Total storage size must not exceed localStorage limits
 
-## Data Migration Strategy
+### Business Rule Validation
+1. Cannot delete last remaining parameter
+2. Cannot modify example parameters during demo mode
+3. Image uploads must pass size and format validation
+4. Text parameters must pass content length validation
 
-### Version Management
-- **Storage format versioning**: Handle future schema changes
-- **Migration functions**: Convert data between versions
-- **Backward compatibility**: Support reading older data formats
-- **Graceful degradation**: Handle missing or corrupted data
+### Data Integrity Rules
+1. All entities must have valid timestamps
+2. All IDs must be unique within their entity type
+3. All required fields must be present and valid
+4. State transitions must follow defined workflows
 
-### Example Migration
-```typescript
-const migrateStorageData = (data: any, fromVersion: string, toVersion: string): StorageData => {
-  // Migration logic for different versions
-  switch (fromVersion) {
-    case '1.0':
-      return migrateFromV1ToV2(data);
-    case '2.0':
-      return migrateFromV2ToV3(data);
-    default:
-      return data as StorageData;
-  }
-};
-```
+---
 
 ## Performance Considerations
 
 ### Indexing Strategy
-- **Parameter ID indexing**: Fast lookup by parameter ID
-- **Category indexing**: Efficient filtering by category
-- **Date indexing**: Quick sorting by creation/modification dates
+- Parameters indexed by ID for O(1) lookup
+- Categories indexed by type for quick categorization
+- Actions indexed by timestamp for chronological queries
 
-### Memory Management
-- **Image data cleanup**: Release object URLs when parameters are deleted
-- **Virtual scrolling**: Only render visible parameters in large lists
-- **Local storage quota**: Monitor usage and provide warnings when approaching limits
+### Memory Optimization
+- Lazy loading of image data URLs
+- Periodic cleanup of old action history
+- Compression of backup session data
 
-## Edge Case Handling
+### Update Patterns
+- Immutable updates with object spreading
+- Batch updates for multiple parameter operations
+- Debounced localStorage writes (300ms)
 
-### localStorage Full
+---
+
+## Migration Strategy
+
+### Schema Versioning
+- Current version: 1.0.0
+- Backward compatibility for minor versions
+- Migration functions for major version changes
+
+### Data Migration Flow
 ```typescript
-const checkStorageQuota = (): boolean => {
-  try {
-    const testKey = 'test-quota';
-    localStorage.setItem(testKey, 'x'.repeat(1024 * 1024)); // 1MB test
-    localStorage.removeItem(testKey);
-    return true;
-  } catch (error) {
-    return false; // Storage is full or unavailable
-  }
-};
-```
-
-### Corrupted Data Recovery
-```typescript
-const recoverSessionData = (): Session | null => {
-  try {
-    const stored = localStorage.getItem('current-session');
-    if (!stored) return null;
-    
-    const data = JSON.parse(stored);
-    const errors = validateSession(data);
-    
-    if (errors.length > 0) {
-      console.warn('Session data validation failed:', errors);
-      return null; // Return null for corrupted data
-    }
-    
-    return data;
-  } catch (error) {
-    console.error('Failed to recover session data:', error);
-    return null;
-  }
-};
-```
-
-## Data Export Format
-
-### JSON Export
-```typescript
-interface ExportData {
-  session: {
-    id: string;
-    createdAt: Date;
-    parameters: Parameter[];
-    summary: {
-      totalParameters: number;
-      strengthsCount: number;
-      weaknessesCount: number;
-      textParameters: number;
-      imageParameters: number;
-    };
-  };
-  exportDate: Date;
-  version: string;
+interface MigrationPlan {
+  fromVersion: string;
+  toVersion: string;
+  migrationSteps: MigrationStep[];
+  rollbackPlan: RollbackStep[];
 }
 ```
 
-### CSV Export (Alternative)
-```typescript
-// For text parameters only
-export const exportToCSV = (parameters: Parameter[]): string => {
-  const headers = ['ID', 'Type', 'Content', 'Category', 'Created'];
-  const rows = parameters.map(p => [
-    p.id,
-    p.type,
-    p.content,
-    p.category,
-    p.createdAt.toISOString()
-  ]);
-  
-  return [headers, ...rows].map(row => row.join(',')).join('\n');
-};
-```
-
-## Conclusion
-
-This data model provides a comprehensive foundation for the Parameter Categorization Web App, supporting all functional requirements while maintaining simplicity for client-side implementation. The model is designed for performance, scalability, and robustness in handling edge cases.
-
----
-*Data model completed for Phase 1 - Ready for contract definition*
+This data model provides the foundation for implementing the Parameter Categorization Web App with proper validation, relationships, and storage management.
